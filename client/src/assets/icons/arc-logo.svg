@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none">
+  <rect width="38" height="38" x="1" y="1" rx="10" fill="#E85D04"/>
+  <path d="M12 28L19 11L26 28M14.5 22H23.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="18" font-family="Inter, sans-serif" font-weight="800" font-size="13" fill="currentColor">ATTOCK</text>
+  <text x="48" y="32" font-family="Inter, sans-serif" font-weight="600" font-size="10" letter-spacing="1.5" fill="#E85D04">RUN CLUB</text>
+</svg>

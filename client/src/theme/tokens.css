@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Attock Run Club (ARC) — Modular Design Tokens
+   Swap Instagram / Pinterest palettes in this single file or via ThemeSwitcher.
+   ========================================================================== */
+
+:root,
+[data-theme='arc-orange'] {
+  --arc-primary: #111827;
+  --arc-accent: #E85D04;
+  --arc-accent-hover: #c94e02;
+  --arc-bg: #FFFFFF;
+  --arc-surface: #F9FAFB;
+  --arc-surface-alt: #F3F4F6;
+  --arc-border: #E5E7EB;
+  --arc-radius: 12px;
+  --arc-radius-sm: 8px;
+  --arc-radius-pill: 9999px;
+
+  --bg-page: var(--arc-bg);
+  --bg-surface: var(--arc-surface);
+  --bg-dark-bar: #111827;
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6B7280;
+  --accent-primary: var(--arc-accent);
+  --accent-banner: #FACC15;
+  --accent-banner-text: #111827;
+
+  --radius-card: var(--arc-radius);
+  --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.08);
+  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.09);
+  --shadow-lg: 0 18px 40px rgba(17, 24, 39, 0.14);
+
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --status-success: #16A34A;
+  --status-warning: #D97706;
+  --status-danger: #DC2626;
+  --status-info: #2563EB;
+}
+
+[data-theme='kamra-forest'] {
+  --arc-primary: #064E3B;
+  --arc-accent: #059669;
+  --arc-accent-hover: #047857;
+  --arc-bg: #F8FAF9;
+  --arc-surface: #ECFDF5;
+  --arc-surface-alt: #D1FAE5;
+  --arc-border: #A7F3D0;
+  --arc-radius: 14px;
+
+  --bg-page: var(--arc-bg);
+  --bg-surface: var(--arc-surface);
+  --bg-dark-bar: #022C22;
+  --text-primary: #064E3B;
+  --text-secondary: #065F46;
+  --text-muted: #4B6B61;
+  --accent-primary: var(--arc-accent);
+  --accent-banner: #FDE047;
+  --accent-banner-text: #022C22;
+}
+
+[data-theme='night-run'] {
+  --arc-primary: #F9FAFB;
+  --arc-accent: #FB923C;
+  --arc-accent-hover: #F97316;
+  --arc-bg: #0B0F19;
+  --arc-surface: #111827;
+  --arc-surface-alt: #1F2937;
+  --arc-border: #374151;
+  --arc-radius: 12px;
+
+  --bg-page: var(--arc-bg);
+  --bg-surface: var(--arc-surface);
+  --bg-dark-bar: #030712;
+  --text-primary: #F9FAFB;
+  --text-secondary: #E5E7EB;
+  --text-muted: #9CA3AF;
+  --accent-primary: var(--arc-accent);
+  --accent-banner: #FACC15;
+  --accent-banner-text: #111827;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.65);
+}

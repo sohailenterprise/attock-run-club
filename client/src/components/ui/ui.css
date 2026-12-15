@@ -1,0 +1,215 @@
+.arc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: var(--arc-radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  padding: 0.65rem 1.35rem;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.arc-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.arc-btn-primary {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+.arc-btn-primary:hover:not(:disabled) {
+  background-color: var(--arc-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.arc-btn-dark {
+  background-color: var(--bg-dark-bar);
+  color: #ffffff;
+}
+.arc-btn-dark:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.arc-btn-outline {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--arc-border);
+}
+.arc-btn-outline:hover:not(:disabled) {
+  background-color: var(--bg-surface);
+}
+
+.arc-btn-sm {
+  padding: 0.42rem 0.95rem;
+  font-size: 0.82rem;
+}
+
+.arc-card {
+  background-color: var(--bg-page);
+  border: 1px solid var(--arc-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.arc-card-elevated {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.arc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--arc-radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.arc-badge-orange {
+  background-color: rgba(232, 93, 4, 0.12);
+  color: var(--accent-primary);
+}
+.arc-badge-green {
+  background-color: rgba(22, 163, 74, 0.12);
+  color: var(--status-success);
+}
+.arc-badge-yellow {
+  background-color: var(--accent-banner);
+  color: var(--accent-banner-text);
+}
+.arc-badge-gray {
+  background-color: var(--arc-surface-alt);
+  color: var(--text-secondary);
+}
+.arc-badge-red {
+  background-color: rgba(220, 38, 38, 0.12);
+  color: var(--status-danger);
+}
+
+.arc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 1rem;
+}
+
+.arc-modal {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  border: 1px solid var(--arc-border);
+  border-radius: var(--radius-card);
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.arc-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.5);
+  z-index: 1150;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.arc-drawer {
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.arc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--arc-border);
+  border-radius: var(--radius-card);
+}
+
+.arc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.arc-table th {
+  text-align: left;
+  padding: 0.78rem 1rem;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--arc-border);
+}
+
+.arc-table td {
+  padding: 0.78rem 1rem;
+  border-bottom: 1px solid var(--arc-border);
+}
+
+.arc-accordion-item {
+  border-bottom: 1px solid var(--arc-border);
+}
+
+.arc-toast-stack {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  z-index: 1400;
+}
+
+.arc-toast {
+  background: var(--bg-dark-bar);
+  color: #ffffff;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--arc-radius-sm);
+  box-shadow: var(--shadow-md);
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 240px;
+}
+
+.arc-input,
+.arc-select,
+.arc-textarea {
+  width: 100%;
+  padding: 0.62rem 0.85rem;
+  border: 1px solid var(--arc-border);
+  border-radius: var(--arc-radius-sm);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+.arc-input:focus,
+.arc-select:focus,
+.arc-textarea:focus {
+  outline: 2px solid var(--accent-primary);
+  border-color: transparent;
+}
