@@ -11,10 +11,12 @@ const {
   resetApiKeyCredits,
 } = require('../controllers/adminController');
 const { authenticate, requireRole } = require('../middleware/auth');
+const { cacheMiddleware } = require('../middleware/cache');
 
 router.use(authenticate, requireRole('admin', 'organizer'));
 
-router.get('/overview', getOverviewAnalytics);
+router.get('/overview', cacheMiddleware(60), getOverviewAnalytics);
+router.get('/analytics', cacheMiddleware(60), getOverviewAnalytics);
 router.get('/registrations', listAllRegistrations);
 router.patch('/registrations/:id/verify', updateRegistrationVerification);
 router.get('/shop-orders', listAllShopOrders);

@@ -1,6 +1,17 @@
 const PK_PHONE_REGEX = /^03\d{9}$/;
 const CNIC_REGEX = /^\d{5}-\d{7}-\d{1}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PASSWORD_COMPLEXITY_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,64}$/;
+
+const validatePassword = (password) => {
+  if (typeof password !== 'string' || password.length < 8 || password.length > 64) {
+    return 'Password must be between 8 and 64 characters.';
+  }
+  if (!PASSWORD_COMPLEXITY_REGEX.test(password)) {
+    return 'Password must include uppercase, lowercase, number, and special character.';
+  }
+  return null;
+};
 
 const validateRegistrationOrder = (req, res, next) => {
   const { eventId, tickets, disclaimerAccepted } = req.body;
@@ -66,6 +77,7 @@ module.exports = {
   PK_PHONE_REGEX,
   CNIC_REGEX,
   EMAIL_REGEX,
+  validatePassword,
   validateRegistrationOrder,
   validateProductPayload,
 };

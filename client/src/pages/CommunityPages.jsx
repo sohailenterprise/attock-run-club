@@ -10,6 +10,7 @@ import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { DataTable } from '../components/ui/DataTable';
 import { AlphanumericCaptcha } from '../components/ui/AlphanumericCaptcha';
+import { validatePasswordStrength } from '../utils/validators';
 
 export function BlogPage() {
   const [posts, setPosts] = useState([]);
@@ -28,6 +29,36 @@ export function BlogPage() {
       dispatch(pushToast({ type: 'error', message: 'Failed to summarize post.' }));
     }
   };
+
+  if (forgotMode) {
+    return (
+      <div className="arc-container arc-section" style={{ maxWidth: '480px' }}>
+        <Card style={{ padding: '2rem' }}>
+          <h2>Forgot Password</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+            Enter your email address to receive a 15-minute password reset link.
+          </p>
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              try {
+                const { data } = await api.post('/auth/forgot-password', { email });
+                dispatch(pushToast({ type: 'info', message: data.message }));
+                setForgotMode(false);
+              } catch (err) {
+                dispatch(pushToast({ type: 'error', message: err.response?.data?.error || 'Request failed' }));
+              }
+            }}
+            style={{ display: 'grid', gap: '0.9rem' }}
+          >
+            <input className="arc-input" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Button type="submit">Send Reset Link</Button>
+            <Button type="button" variant="outline" onClick={() => setForgotMode(false)}>Back to Login</Button>
+          </form>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="arc-container arc-section">
@@ -90,6 +121,36 @@ export function LeaderboardPage() {
     }
   };
 
+  if (forgotMode) {
+    return (
+      <div className="arc-container arc-section" style={{ maxWidth: '480px' }}>
+        <Card style={{ padding: '2rem' }}>
+          <h2>Forgot Password</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+            Enter your email address to receive a 15-minute password reset link.
+          </p>
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              try {
+                const { data } = await api.post('/auth/forgot-password', { email });
+                dispatch(pushToast({ type: 'info', message: data.message }));
+                setForgotMode(false);
+              } catch (err) {
+                dispatch(pushToast({ type: 'error', message: err.response?.data?.error || 'Request failed' }));
+              }
+            }}
+            style={{ display: 'grid', gap: '0.9rem' }}
+          >
+            <input className="arc-input" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Button type="submit">Send Reset Link</Button>
+            <Button type="button" variant="outline" onClick={() => setForgotMode(false)}>Back to Login</Button>
+          </form>
+        </Card>
+      </div>
+    );
+  }
+
   return (
     <div className="arc-container arc-section">
       <span className="arc-eyebrow">CLUB DISTANCE TRACKER</span>
@@ -147,6 +208,36 @@ export function AiCoachPage() {
     const { data } = await api.post('/public/ai-coach', { mode, distance, fitness, question });
     setResult(data);
   };
+
+  if (forgotMode) {
+    return (
+      <div className="arc-container arc-section" style={{ maxWidth: '480px' }}>
+        <Card style={{ padding: '2rem' }}>
+          <h2>Forgot Password</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+            Enter your email address to receive a 15-minute password reset link.
+          </p>
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              try {
+                const { data } = await api.post('/auth/forgot-password', { email });
+                dispatch(pushToast({ type: 'info', message: data.message }));
+                setForgotMode(false);
+              } catch (err) {
+                dispatch(pushToast({ type: 'error', message: err.response?.data?.error || 'Request failed' }));
+              }
+            }}
+            style={{ display: 'grid', gap: '0.9rem' }}
+          >
+            <input className="arc-input" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Button type="submit">Send Reset Link</Button>
+            <Button type="button" variant="outline" onClick={() => setForgotMode(false)}>Back to Login</Button>
+          </form>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="arc-container arc-section">
@@ -214,6 +305,7 @@ export function LoginPage() {
   const [city, setCity] = useState('Attock');
 
   const [verifyStep, setVerifyStep] = useState(false);
+  const [forgotMode, setForgotMode] = useState(false);
   const [otpCode, setOtpCode] = useState('');
   const [secondsLeft, setSecondsLeft] = useState(300);
   const [captchaInput, setCaptchaInput] = useState('');
@@ -226,7 +318,37 @@ export function LoginPage() {
   useEffect(() => {
     if (!verifyStep || secondsLeft <= 0) return undefined;
     const id = setInterval(() => setSecondsLeft((s) => Math.max(0, s - 1)), 1000);
-    return () => clearInterval(id);
+    if (forgotMode) {
+    return (
+      <div className="arc-container arc-section" style={{ maxWidth: '480px' }}>
+        <Card style={{ padding: '2rem' }}>
+          <h2>Forgot Password</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+            Enter your email address to receive a 15-minute password reset link.
+          </p>
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              try {
+                const { data } = await api.post('/auth/forgot-password', { email });
+                dispatch(pushToast({ type: 'info', message: data.message }));
+                setForgotMode(false);
+              } catch (err) {
+                dispatch(pushToast({ type: 'error', message: err.response?.data?.error || 'Request failed' }));
+              }
+            }}
+            style={{ display: 'grid', gap: '0.9rem' }}
+          >
+            <input className="arc-input" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Button type="submit">Send Reset Link</Button>
+            <Button type="button" variant="outline" onClick={() => setForgotMode(false)}>Back to Login</Button>
+          </form>
+        </Card>
+      </div>
+    );
+  }
+
+  return () => clearInterval(id);
   }, [verifyStep, secondsLeft]);
 
   const submit = async (e) => {
@@ -236,6 +358,11 @@ export function LoginPage() {
       return;
     }
     if (isRegister) {
+      const pwdErr = validatePasswordStrength(password);
+      if (pwdErr) {
+        dispatch(pushToast({ type: 'error', message: pwdErr }));
+        return;
+      }
       const res = await dispatch(registerUser({ name, email, password, city }));
       if (!res.error && res.payload?.requiresVerification) {
         setVerifyStep(true);
@@ -279,7 +406,37 @@ export function LoginPage() {
   const ss = String(secondsLeft % 60).padStart(2, '0');
 
   if (verifyStep) {
+    if (forgotMode) {
     return (
+      <div className="arc-container arc-section" style={{ maxWidth: '480px' }}>
+        <Card style={{ padding: '2rem' }}>
+          <h2>Forgot Password</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+            Enter your email address to receive a 15-minute password reset link.
+          </p>
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              try {
+                const { data } = await api.post('/auth/forgot-password', { email });
+                dispatch(pushToast({ type: 'info', message: data.message }));
+                setForgotMode(false);
+              } catch (err) {
+                dispatch(pushToast({ type: 'error', message: err.response?.data?.error || 'Request failed' }));
+              }
+            }}
+            style={{ display: 'grid', gap: '0.9rem' }}
+          >
+            <input className="arc-input" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Button type="submit">Send Reset Link</Button>
+            <Button type="button" variant="outline" onClick={() => setForgotMode(false)}>Back to Login</Button>
+          </form>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
       <div className="arc-container arc-section" style={{ maxWidth: '480px' }}>
         <Card style={{ padding: '2rem' }}>
           <h2>Verify Account</h2>
@@ -306,6 +463,36 @@ export function LoginPage() {
               </button>
             </div>
             <Button type="submit">Verify &amp; Continue</Button>
+          </form>
+        </Card>
+      </div>
+    );
+  }
+
+  if (forgotMode) {
+    return (
+      <div className="arc-container arc-section" style={{ maxWidth: '480px' }}>
+        <Card style={{ padding: '2rem' }}>
+          <h2>Forgot Password</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+            Enter your email address to receive a 15-minute password reset link.
+          </p>
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              try {
+                const { data } = await api.post('/auth/forgot-password', { email });
+                dispatch(pushToast({ type: 'info', message: data.message }));
+                setForgotMode(false);
+              } catch (err) {
+                dispatch(pushToast({ type: 'error', message: err.response?.data?.error || 'Request failed' }));
+              }
+            }}
+            style={{ display: 'grid', gap: '0.9rem' }}
+          >
+            <input className="arc-input" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Button type="submit">Send Reset Link</Button>
+            <Button type="button" variant="outline" onClick={() => setForgotMode(false)}>Back to Login</Button>
           </form>
         </Card>
       </div>
@@ -341,13 +528,24 @@ export function LoginPage() {
           <Button type="submit" disabled={loading}>{isRegister ? 'Create Account' : 'Sign In'}</Button>
         </form>
 
-        <button
-          type="button"
-          onClick={() => setIsRegister((r) => !r)}
-          style={{ marginTop: '1rem', background: 'none', border: 'none', color: 'var(--accent-primary)', cursor: 'pointer', fontWeight: 600 }}
-        >
-          {isRegister ? 'Already a member? Sign in' : 'New runner? Create an account'}
-        </button>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <button
+            type="button"
+            onClick={() => setIsRegister((r) => !r)}
+            style={{ background: 'none', border: 'none', color: 'var(--accent-primary)', cursor: 'pointer', fontWeight: 600 }}
+          >
+            {isRegister ? 'Already a member? Sign in' : 'New runner? Create an account'}
+          </button>
+          {!isRegister && (
+            <button
+              type="button"
+              onClick={() => setForgotMode(true)}
+              style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '0.84rem' }}
+            >
+              Forgot password?
+            </button>
+          )}
+        </div>
       </Card>
     </div>
   );
@@ -380,6 +578,36 @@ export function VerifyEmailPage() {
       });
   }, [params, dispatch, navigate]);
 
+  if (forgotMode) {
+    return (
+      <div className="arc-container arc-section" style={{ maxWidth: '480px' }}>
+        <Card style={{ padding: '2rem' }}>
+          <h2>Forgot Password</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+            Enter your email address to receive a 15-minute password reset link.
+          </p>
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              try {
+                const { data } = await api.post('/auth/forgot-password', { email });
+                dispatch(pushToast({ type: 'info', message: data.message }));
+                setForgotMode(false);
+              } catch (err) {
+                dispatch(pushToast({ type: 'error', message: err.response?.data?.error || 'Request failed' }));
+              }
+            }}
+            style={{ display: 'grid', gap: '0.9rem' }}
+          >
+            <input className="arc-input" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Button type="submit">Send Reset Link</Button>
+            <Button type="button" variant="outline" onClick={() => setForgotMode(false)}>Back to Login</Button>
+          </form>
+        </Card>
+      </div>
+    );
+  }
+
   return (
     <div className="arc-container arc-section" style={{ maxWidth: '480px', textAlign: 'center' }}>
       <Card style={{ padding: '2rem' }}>
@@ -391,7 +619,83 @@ export function VerifyEmailPage() {
   );
 }
 
+export function ResetPasswordPage() {
+  const [params] = useSearchParams();
+  const [newPassword, setNewPassword] = useState('');
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const submit = async (e) => {
+    e.preventDefault();
+    const pwdErr = validatePasswordStrength(newPassword);
+    if (pwdErr) {
+      dispatch(pushToast({ type: 'error', message: pwdErr }));
+      return;
+    }
+    try {
+      const { data } = await api.post('/auth/reset-password', {
+        email: params.get('email'),
+        token: params.get('token'),
+        newPassword,
+      });
+      dispatch(pushToast({ type: 'info', message: data.message }));
+      navigate('/login');
+    } catch (err) {
+      dispatch(pushToast({ type: 'error', message: err.response?.data?.error || 'Reset failed' }));
+    }
+  };
+
+  return (
+    <div className="arc-container arc-section" style={{ maxWidth: '480px' }}>
+      <Card style={{ padding: '2rem' }}>
+        <h2>Set New Password</h2>
+        <form onSubmit={submit} style={{ display: 'grid', gap: '0.9rem', marginTop: '1rem' }}>
+          <input
+            className="arc-input"
+            type="password"
+            required
+            placeholder="New Password (8-64 chars, upper, lower, number, special)"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+          />
+          <Button type="submit">Update Password</Button>
+        </form>
+      </Card>
+    </div>
+  );
+}
+
 export function LegalPage({ title, summary }) {
+  if (forgotMode) {
+    return (
+      <div className="arc-container arc-section" style={{ maxWidth: '480px' }}>
+        <Card style={{ padding: '2rem' }}>
+          <h2>Forgot Password</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+            Enter your email address to receive a 15-minute password reset link.
+          </p>
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              try {
+                const { data } = await api.post('/auth/forgot-password', { email });
+                dispatch(pushToast({ type: 'info', message: data.message }));
+                setForgotMode(false);
+              } catch (err) {
+                dispatch(pushToast({ type: 'error', message: err.response?.data?.error || 'Request failed' }));
+              }
+            }}
+            style={{ display: 'grid', gap: '0.9rem' }}
+          >
+            <input className="arc-input" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Button type="submit">Send Reset Link</Button>
+            <Button type="button" variant="outline" onClick={() => setForgotMode(false)}>Back to Login</Button>
+          </form>
+        </Card>
+      </div>
+    );
+  }
+
   return (
     <div className="arc-container arc-section" style={{ maxWidth: '820px' }}>
       <span className="arc-eyebrow">ATTOCK RUN CLUB</span>

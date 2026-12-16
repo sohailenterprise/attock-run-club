@@ -1,8 +1,9 @@
 const router = require('express').Router();
 const { getAttockWeather, aiCoachRespond } = require('../controllers/publicController');
 const { upload } = require('../middleware/upload');
+const { cacheMiddleware } = require('../middleware/cache');
 
-router.get('/weather', getAttockWeather);
+router.get('/weather', cacheMiddleware(900), getAttockWeather);
 router.post('/ai-coach', aiCoachRespond);
 router.post('/upload', upload.single('image'), (req, res) => {
   if (!req.file) {

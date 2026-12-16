@@ -2,13 +2,27 @@ const Event = require('../models/Event');
 
 const listEvents = async (req, res, next) => {
   try {
-    const { series, isPast } = req.query;
+    const { series, isPast, page = 1, limit = 12 } = req.query;
     const filter = {};
     if (series) filter.series = series;
     if (isPast !== undefined) filter.isPast = isPast === 'true';
 
-    const events = await Event.find(filter).sort({ date: 1 });
-    res.status(200).json({ events });
+    const safeLimit = Math.min(Math.max(1, Number(limit) || 12), 50);
+    const safePage = Math.max(1, Number(page) || 1);
+    const skip = (safePage - 1) * safeLimit;
+
+    const [events, total] = await Promise.all([
+      Event.find(filter).sort({ date: 1 }).skip(skip).limit(safeLimit).lean(),
+      Event.countDocuments(filter),
+    ]);
+
+    res.status(200).json({
+      events,
+      items: events,
+      page: safePage,
+      totalPages: Math.max(1, Math.ceil(total / safeLimit)),
+      total,
+    });
   } catch (err) {
     next(err);
   }

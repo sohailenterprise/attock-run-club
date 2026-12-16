@@ -135,7 +135,6 @@ export function CheckoutPage({ cartView = false }) {
           });
           const confirmRes = await api.post('/payments/stripe/confirm', {
             paymentIntentId: intentRes.data.paymentIntentId,
-            cardNumber: cardForm.number,
           });
           paymentMethod = confirmRes.data.paymentMethod;
           paymentStatus = confirmRes.data.paymentStatus;

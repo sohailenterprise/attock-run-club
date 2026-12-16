@@ -2,7 +2,7 @@ const Product = require('../models/Product');
 
 const listProducts = async (req, res, next) => {
   try {
-    const { sort = 'best', q = '', category } = req.query;
+    const { sort = 'best', q = '', category, page = 1, limit = 12 } = req.query;
     const filter = {};
     if (q.trim()) {
       const regex = new RegExp(q.trim(), 'i');
@@ -15,8 +15,22 @@ const listProducts = async (req, res, next) => {
     else if (sort === 'price_desc') sortObj = { pricePKR: -1 };
     else if (sort === 'price_asc') sortObj = { pricePKR: 1 };
 
-    const products = await Product.find(filter).sort(sortObj);
-    res.status(200).json({ products });
+    const safeLimit = Math.min(Math.max(1, Number(limit) || 12), 50);
+    const safePage = Math.max(1, Number(page) || 1);
+    const skip = (safePage - 1) * safeLimit;
+
+    const [products, total] = await Promise.all([
+      Product.find(filter).sort(sortObj).skip(skip).limit(safeLimit).lean(),
+      Product.countDocuments(filter),
+    ]);
+
+    res.status(200).json({
+      products,
+      items: products,
+      page: safePage,
+      totalPages: Math.max(1, Math.ceil(total / safeLimit)),
+      total,
+    });
   } catch (err) {
     next(err);
   }

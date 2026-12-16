@@ -11,3 +11,13 @@ export const formatCNICInput = (raw) => {
 
 export const formatPKPhoneInput = (raw) =>
   String(raw || '').replace(/\D/g, '').slice(0, 11);
+
+export const validatePasswordStrength = (password) => {
+  if (typeof password !== 'string' || password.length < 8 || password.length > 64) {
+    return 'Password must be between 8 and 64 characters.';
+  }
+  if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,64}$/.test(password)) {
+    return 'Password must include uppercase, lowercase, number, and special character.';
+  }
+  return null;
+};

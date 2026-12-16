@@ -1,13 +1,18 @@
+const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const ApiKey = require('../models/ApiKey');
 const Notification = require('../models/Notification');
+const DailyQuota = require('../models/DailyQuota');
 const { getJwtSecret } = require('../middleware/auth');
+const { validatePassword } = require('../middleware/validate');
+const { validateRealEmail } = require('../utils/emailValidator');
 const {
   sha256,
   generateVerificationArtifacts,
   sendVerificationEmail,
+  sendPasswordResetEmail,
 } = require('../services/emailService');
 
 const signToken = (user) =>
@@ -16,12 +21,18 @@ const signToken = (user) =>
 const register = async (req, res, next) => {
   try {
     const { name, email, password, city } = req.body;
-    if (!name || !email || !password || password.length < 6) {
-      return res.status(400).json({
-        error: 'Name, valid email, and password (min 6 chars) are required.',
-      });
+    if (!name || !email || !password) {
+      return res.status(400).json({ error: 'Name, email, and password are required.' });
     }
-    const existing = await User.findOne({ email: email.toLowerCase() });
+    const pwdError = validatePassword(password);
+    if (pwdError) {
+      return res.status(400).json({ error: pwdError });
+    }
+    const emailCheck = await validateRealEmail(email);
+    if (!emailCheck.valid) {
+      return res.status(400).json({ error: emailCheck.error });
+    }
+    const existing = await User.findOne({ email: emailCheck.email });
     if (existing) {
       return res.status(400).json({ error: 'An account with this email already exists.' });
     }
@@ -284,11 +295,100 @@ const rotateMyApiKey = async (req, res, next) => {
   }
 };
 
+const forgotPassword = async (req, res, next) => {
+  try {
+    const { email } = req.body;
+    if (!email) return res.status(400).json({ error: 'Email is required.' });
+    const normalized = String(email).toLowerCase().trim();
+    const user = await User.findOne({ email: normalized });
+    if (!user) {
+      return res.status(200).json({
+        message: 'If an account exists for this email, a password reset link has been sent.',
+      });
+    }
+
+    const now = new Date();
+    const dateKey = now.toISOString().slice(0, 10);
+
+    // Per-account limit: max 3/day
+    const sameDay =
+      user.forgotResetAt && user.forgotResetAt.toISOString().slice(0, 10) === dateKey;
+    const currentCount = sameDay ? user.forgotCount || 0 : 0;
+    if (currentCount >= 3) {
+      return res.status(429).json({
+        error: 'Daily password reset limit reached for this account (max 3 per day).',
+      });
+    }
+
+    // Global daily limit: max 50/day
+    const quota = await DailyQuota.findOneAndUpdate(
+      { dateKey },
+      { $setOnInsert: { dateKey, forgotEmailCount: 0 } },
+      { upsert: true, new: true }
+    );
+    if (quota.forgotEmailCount >= 50) {
+      return res.status(429).json({
+        error: 'Global daily password reset email limit reached. Please try again tomorrow.',
+      });
+    }
+
+    const rawToken = crypto.randomBytes(32).toString('hex');
+    user.resetTokenHash = sha256(rawToken);
+    user.resetExpiresAt = new Date(Date.now() + 15 * 60 * 1000);
+    user.forgotCount = currentCount + 1;
+    user.forgotResetAt = now;
+    await user.save();
+
+    await DailyQuota.findOneAndUpdate({ dateKey }, { $inc: { forgotEmailCount: 1 } });
+    await sendPasswordResetEmail({ email: user.email, name: user.name, rawToken });
+
+    res.status(200).json({
+      message: 'If an account exists for this email, a password reset link has been sent.',
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+const resetPassword = async (req, res, next) => {
+  try {
+    const { email, token, newPassword } = req.body;
+    if (!email || !token || !newPassword) {
+      return res.status(400).json({ error: 'Email, reset token, and newPassword are required.' });
+    }
+    const pwdError = validatePassword(newPassword);
+    if (pwdError) {
+      return res.status(400).json({ error: pwdError });
+    }
+
+    const user = await User.findOne({ email: String(email).toLowerCase().trim() }).select(
+      '+resetTokenHash +resetExpiresAt +passwordHash'
+    );
+    if (!user || !user.resetTokenHash || user.resetTokenHash !== sha256(String(token).trim())) {
+      return res.status(400).json({ error: 'Invalid or expired password reset link.' });
+    }
+    if (!user.resetExpiresAt || user.resetExpiresAt.getTime() < Date.now()) {
+      return res.status(400).json({ error: 'Password reset link has expired.' });
+    }
+
+    user.passwordHash = await bcrypt.hash(newPassword, 10);
+    user.resetTokenHash = undefined;
+    user.resetExpiresAt = undefined;
+    await user.save();
+
+    res.status(200).json({ message: 'Password updated successfully. You can now sign in.' });
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   register,
   verifyOtp,
   verifyLink,
   resendOtp,
+  forgotPassword,
+  resetPassword,
   login,
   getMe,
   updateProfile,

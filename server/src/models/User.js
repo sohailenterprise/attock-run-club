@@ -44,6 +44,10 @@ const userSchema = new mongoose.Schema(
     otpCode: { type: String, select: false },
     verifyTokenHash: { type: String, select: false },
     otpExpiresAt: { type: Date, select: false },
+    forgotCount: { type: Number, default: 0 },
+    forgotResetAt: { type: Date, default: null },
+    resetTokenHash: { type: String, select: false },
+    resetExpiresAt: { type: Date, select: false },
   },
   { timestamps: true }
 );

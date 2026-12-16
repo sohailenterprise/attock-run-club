@@ -26,9 +26,9 @@ app.use(
     credentials: true,
   })
 );
-app.use(express.json({ limit: '2mb' }));
+app.use(express.json({ limit: '100kb' }));
 app.use(requestLogger);
-app.use('/uploads', express.static(UPLOAD_ROOT));
+app.use('/uploads', express.static(UPLOAD_ROOT, { maxAge: '7d', etag: true }));
 
 app.get('/api/health', (_req, res) => {
   res.status(200).json({ status: 'ok', service: 'Attock Run Club API' });

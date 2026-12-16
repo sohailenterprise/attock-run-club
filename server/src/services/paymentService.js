@@ -47,16 +47,15 @@ const createStripeIntent = async ({ amountPKR, description = 'Attock Run Club Ch
   };
 };
 
-const confirmStripePayment = async ({ paymentIntentId, cardNumber }) => {
-  const cleanCard = String(cardNumber || '').replace(/\s+/g, '');
-  if (cleanCard.endsWith('0002') || cleanCard.endsWith('0004')) {
-    const err = new Error('Card was declined by issuer.');
-    err.statusCode = 402;
+const confirmStripePayment = async ({ paymentIntentId }) => {
+  if (!paymentIntentId) {
+    const err = new Error('paymentIntentId is required.');
+    err.statusCode = 400;
     throw err;
   }
 
   const secret = process.env.STRIPE_SECRET_KEY;
-  if (secret && secret.startsWith('sk_') && paymentIntentId && !paymentIntentId.startsWith('pi_arc_')) {
+  if (secret && secret.startsWith('sk_') && !paymentIntentId.startsWith('pi_arc_')) {
     try {
       const Stripe = require('stripe');
       const stripe = new Stripe(secret);
@@ -78,18 +77,12 @@ const confirmStripePayment = async ({ paymentIntentId, cardNumber }) => {
     }
   }
 
-  if (cleanCard.length < 12) {
-    const err = new Error('Invalid card number.');
-    err.statusCode = 400;
-    throw err;
-  }
-
   return {
     verified: true,
     paymentMethod: 'stripe',
     paymentStatus: 'paid',
     verificationStatus: 'verified',
-    transactionRef: paymentIntentId || `pi_arc_${Date.now().toString(36)}`,
+    transactionRef: paymentIntentId,
   };
 };
 

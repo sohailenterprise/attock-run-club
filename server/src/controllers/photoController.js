@@ -3,10 +3,25 @@ const fs = require('fs');
 const PhotoAlbum = require('../models/PhotoAlbum');
 const Notification = require('../models/Notification');
 
-const listAlbums = async (_req, res, next) => {
+const listAlbums = async (req, res, next) => {
   try {
-    const albums = await PhotoAlbum.find({}).sort({ date: -1 });
-    res.status(200).json({ albums });
+    const { page = 1, limit = 12 } = req.query;
+    const safeLimit = Math.min(Math.max(1, Number(limit) || 12), 50);
+    const safePage = Math.max(1, Number(page) || 1);
+    const skip = (safePage - 1) * safeLimit;
+
+    const [albums, total] = await Promise.all([
+      PhotoAlbum.find({}).sort({ date: -1 }).skip(skip).limit(safeLimit).lean(),
+      PhotoAlbum.countDocuments({}),
+    ]);
+
+    res.status(200).json({
+      albums,
+      items: albums,
+      page: safePage,
+      totalPages: Math.max(1, Math.ceil(total / safeLimit)),
+      total,
+    });
   } catch (err) {
     next(err);
   }

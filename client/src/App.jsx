@@ -14,7 +14,7 @@ import { WeeklyRunsPage } from './pages/WeeklyRunsPage';
 import { AdventuresPage } from './pages/AdventuresPage';
 import { PhotosPage } from './pages/PhotosPage';
 import { ShopPage } from './pages/ShopPage';
-import { BlogPage, LeaderboardPage, AiCoachPage, LoginPage, VerifyEmailPage, LegalPage } from './pages/CommunityPages';
+import { BlogPage, LeaderboardPage, AiCoachPage, LoginPage, VerifyEmailPage, ResetPasswordPage, LegalPage } from './pages/CommunityPages';
 import { ProfilePage } from './pages/ProfilePage';
 import { SettingsPage } from './pages/SettingsPage';
 import { AdminPage } from './pages/AdminPage';
@@ -57,6 +57,7 @@ export default function App() {
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/verify-email" element={<VerifyEmailPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route
               path="/about"
               element={
